@@ -1,0 +1,17 @@
+# فایل‌های موقت و خروجی‌های .NET
+**/bin/
+**/obj/
+.vs/
+**/.vs/
+
+# فایل‌های محرمانه و محلی
+.env
+.env.*
+**/appsettings.*.local.json
+**/secrets*.json
+
+# فایل‌های تنظیمات شخصی ویژوال استودیو
+*.user
+*.suo
+
+**/appsettings.Development.json

@@ -1,0 +1,564 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background-color: #111111;
+    color: #ffffff;
+    direction: rtl;
+}
+
+/* Header */
+header {
+    background-color: #1b1b1b;
+    padding: 25px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #c9a227;
+}
+
+header h1 {
+    color: #d4af37;
+    font-size: 28px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d4af37;
+}
+
+.hero {
+    text-align: center;
+    padding: 110px 20px;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url('/images/cinema-hero.png') center/cover no-repeat;
+}
+
+.hero h2 {
+    color: #d4af37;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #cccccc;
+}
+
+button {
+    background-color: #d4af37;
+    color: #111111;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #f0cf64;
+}
+
+/* Movies */
+.movies {
+    padding: 60px 40px;
+    text-align: center;
+    min-height: 200px;
+}
+
+.movies h2 {
+    color: #d4af37;
+    margin-bottom: 20px;
+}
+
+/* Footer */
+footer {
+    background-color: #1b1b1b;
+    text-align: center;
+    padding: 25px;
+    color: #bbbbbb;
+    border-top: 1px solid #c9a227;
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero h2 {
+        font-size: 26px;
+    }
+}
+
+
+#movie-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.movie-card {
+    background: #1c1c1c;
+    border: 1px solid #c9a227;
+    border-radius: 12px;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 18px rgba(201, 162, 39, 0.25);
+}
+
+.movie-card h3 {
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+.movie-card p {
+    color: #eeeeee;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+#seat-map {
+    margin-top: 40px;
+    padding: 25px;
+    background: #151515;
+    border-radius: 15px;
+    text-align: center;
+}
+
+#seat-map h2 {
+    color: #d4af37;
+    margin-bottom: 20px;
+}
+
+#selected-hall {
+    color: white;
+    margin-bottom: 25px;
+}
+
+.screen {
+    width: 70%;
+    max-width: 500px;
+    margin: 20px auto 45px;
+    padding: 12px;
+    background: linear-gradient(to bottom, #d4af37, #8c6d16);
+    color: #111;
+    border-radius: 50% 50% 8px 8px;
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+    font-weight: bold;
+}
+
+#seat-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    overflow-x: auto;
+}
+
+
+#showtime-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.section-title {
+    color: #d4af37;
+    text-align: center;
+    font-size: 28px;
+    margin-top: 40px;
+    margin-bottom: 25px;
+}
+
+#date-list {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 15px 0;
+    margin-bottom: 25px;
+}
+
+.date-btn {
+    min-width: 110px;
+    padding: 13px 18px;
+    background: #222;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.date-btn:hover,
+.date-btn.active {
+    background: #d4af37;
+    color: #111;
+    border-color: #d4af37;
+}
+
+#selected-movie-info {
+    margin-top: 35px;
+    padding: 25px;
+    background: #1c1c1c;
+    border: 1px solid #d4af37;
+    border-radius: 15px;
+    text-align: right;
+}
+
+#selected-movie-info h2 {
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+#selected-movie-showtimes {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+#selected-movie-showtimes h2 {
+    grid-column: 1 / -1;
+    color: #d4af37;
+    margin-bottom: 10px;
+}
+
+#selected-movie-showtimes .movie-card {
+    padding: 25px;
+}
+
+#selected-movie-showtimes button {
+    background: #d4af37;
+    color: #111;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#selected-movie-showtimes button:hover {
+    background: #f0cc55;
+}
+
+.seat.selected {
+    background-color: #28a745;
+    color: white;
+    border: 2px solid white;
+}
+
+/* کارت نتیجه رزرو */
+.booking-result-card {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #1c1c1c;
+    border: 2px solid #d4af37;
+    border-radius: 15px;
+    color: #ffffff;
+    text-align: right;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+}
+
+.booking-result-card h2 {
+    color: #d4af37;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+.booking-result-card p {
+    padding: 10px 5px;
+    margin: 5px 0;
+    border-bottom: 1px solid #383838;
+    font-size: 16px;
+}
+
+.booking-result-card span {
+    color: #f1c75b;
+    font-weight: bold;
+}
+
+
+/* ردیف صندلی‌ها */
+.seat-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+/* ظاهر عمومی صندلی */
+.seat {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* صندلی آزاد */
+.seat.available {
+    background-color: #f2f2f2;
+    color: #222;
+}
+
+/* صندلی انتخاب‌شده */
+.seat.selected {
+    background-color: #219653;
+    color: white;
+    border: 2px solid #8ee6b0;
+}
+
+/* صندلی رزروشده */
+.seat.reserved {
+    background-color: #e0ad28;
+    color: #222;
+    cursor: not-allowed;
+}
+
+
+.seat-confirm-button {
+    display: block;
+    margin: 25px auto 0;
+    min-width: 220px;
+}
+
+
+/* فرم اطلاعات مشتری */
+.customer-form {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #1c1c1c;
+    border: 1px solid #d4af37;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(212, 175, 55, 0.12);
+    direction: rtl;
+    text-align: right;
+}
+
+.customer-form h2 {
+    text-align: center;
+    color: #d4af37;
+    margin-bottom: 10px;
+}
+
+.form-description {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    color: #e5c65c;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    background: #292929;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.25);
+}
+
+.form-group input::placeholder {
+    color: #888;
+}
+
+#booking-submit {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    margin: 30px auto 0;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#selected-movie-showtimes {
+    padding-bottom: 50px;
+}
+
+#seat-selection {
+    padding-bottom: 40px;
+}
+
+.movie-poster {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background-color: #292929;
+}
+
+.movie-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
+    border-color: #e5c65c;
+}
+
+.about-section {
+    margin: 60px auto;
+    padding: 35px;
+    max-width: 900px;
+    background: #1c1c1c;
+    border: 1px solid #d4af37;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(212, 175, 55, 0.12);
+}
+
+.about-section h2 {
+    text-align: center;
+    color: #d4af37;
+    margin-bottom: 30px;
+}
+
+#cinema-info {
+    text-align: center;
+    color: #eee;
+    line-height: 2.5;
+    font-size: 17px;
+}
+
+#cinema-info h3 {
+    color: #e5c65c;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.main-footer {
+    background: #111;
+    border-top: 2px solid #d4af37;
+    padding: 35px 20px 15px;
+    margin-top: 60px;
+    text-align: center;
+    direction: rtl;
+}
+
+.main-footer h2 {
+    color: #d4af37;
+    margin-bottom: 20px;
+}
+
+#cinema-info {
+    color: #eee;
+    line-height: 2.2;
+    font-size: 15px;
+}
+
+#cinema-info h3 {
+    color: #e5c65c;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.footer-copy {
+    color: #888;
+    font-size: 13px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+}
+
+#date-title {
+    margin-top: 45px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    #movie-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+.movie-card {
+        padding: 12px;
+    }
+
+       .movie-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+}
