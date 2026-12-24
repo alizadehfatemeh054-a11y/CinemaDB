@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سینما دیاموند</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="top">
+        <h1>سینما دیاموند</h1>
+
+        <nav>
+            <a href="#top">صفحه اصلی</a>
+            <a href="#movie-list">فیلم‌ها</a>
+            <a href="#date-list">رزرو بلیت</a>
+            <a href="#cinema-info">درباره ما</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>به سینما دیاموند خوش آمدید</h2>
+            <p>تجربه‌ای متفاوت از تماشای فیلم</p>
+            <button onclick="document.getElementById('movie-list').scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+          })">
+                 مشاهده فیلم‌ها
+            </button>
+        </section>
+
+
+<section id="movies">
+
+    <h2 id="date-title">انتخاب تاریخ</h2>
+
+    <div id="date-list">
+        <button class="date-btn active" data-date="2026-12-31">
+         ۱۰ دی ۱۴۰۵
+        </button>
+
+        <button class="date-btn" data-date="2027-01-05">
+         ۱۵ دی ۱۴۰۵
+        </button>
+
+        <button class="date-btn" data-date="2027-01-10">
+         ۲۰ دی ۱۴۰۵
+        </button>
+    </div>
+
+   <h2 id="movies-title" style="display: none;">
+    فیلم‌های این تاریخ
+   </h2>
+
+<div id="movie-list" style="display: none;"></div>
+
+    <div id="selected-movie-showtimes"></div>
+
+    <div id="seat-selection"></div>
+
+    
+<div id="customer-form" class="customer-form" style="display: none;">
+
+    <h2>اطلاعات مشتری</h2>
+    <p class="form-description">لطفاً اطلاعات خود را برای ثبت رزرو وارد کنید.</p>
+
+    <div class="form-group">
+        <label for="customer-name">نام و نام خانوادگی</label>
+        <input type="text" id="customer-name"
+       placeholder="نام کامل خود را وارد کنید"
+       required>
+    </div>
+
+    <div class="form-group">
+        <label for="customer-phone">شماره موبایل</label>
+       <input type="tel" id="customer-phone"
+       placeholder="مثلاً 09123456789"
+       pattern="09[0-9]{9}"
+       maxlength="11"
+       minlength="11"
+       required>
+    </div>
+
+    <div class="form-group">
+        <label for="customer-email">ایمیل (اختیاری)</label>
+        <input type="email" id="customer-email" placeholder="ایمیل خود را وارد کنید">
+    </div>
+
+    <div class="form-group">
+        <label for="payment-method">روش پرداخت</label>
+        <select id="payment-method">
+            <option value="Online">آنلاین</option>
+            <option value="Card">کارت</option>
+            <option value="Cash">نقدی</option>
+        </select>
+    </div>
+
+    <button id="booking-submit" class="date-btn">
+        ادامه و بررسی رزرو
+    </button>
+
+</div>
+
+
+    <div id="booking-result" class="booking-result-card" style="display: none;">
+
+        <h2>نتیجه رزرو</h2>
+
+        <p>شماره رزرو: <span id="result-booking-id"></span></p>
+        <p>نام مشتری: <span id="result-customer-name"></span></p>
+        <p>نام فیلم: <span id="result-movie-name"></span></p>
+        <p>تاریخ سانس: <span id="result-show-date"></span></p>
+        <p>ساعت سانس: <span id="result-show-time"></span></p>
+        <p>شماره سالن: <span id="result-hall"></span></p>
+        <p>شماره صندلی: <span id="result-seat"></span></p>
+        <p>مبلغ: <span id="result-price"></span> تومان</p>
+        <p>وضعیت رزرو: <span id="result-booking-status"></span></p>
+        <p>وضعیت پرداخت: <span id="result-payment-status"></span></p>
+
+        <button id="back-to-movies" class="date-btn">
+            بازگشت به انتخاب فیلم‌ها
+        </button>
+
+    </div>
+
+</section>
+
+    </main>
+
+    <footer class="main-footer">
+
+    <h2>درباره سینما دیاموند</h2>
+
+    <div id="cinema-info">
+        در حال دریافت اطلاعات...
+    </div>
+
+    <p class="footer-copy">
+        تمامی حقوق این سایت محفوظ است.
+    </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
